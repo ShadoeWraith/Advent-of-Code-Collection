@@ -37,7 +37,6 @@ main :: proc() {
 
     fmt.printfln("Part One: %v", solve(ids, true))
     fmt.printfln("Part Two: %v", solve(ids, false))
-
 }
 
 // Updated solution with reference to other people's solutions
