@@ -12,107 +12,95 @@ ID :: struct {
 }
 
 main :: proc() {
-    vals: [dynamic]int
+    ids: [dynamic]int
+    defer delete(ids)
 
     // input := "test_input.txt"  
     input := "puzzle_input.txt"
 
-    content, err := os.read_entire_file(input, context.temp_allocator)
+    data, err := os.read_entire_file(input, context.temp_allocator)
     if err != nil {
-        fmt.eprint(err)
+        fmt.eprintfln("Error: could not read file, %v", err)
         return
     }
+    defer free_all(context.temp_allocator)
 
-    trimmed := strings.trim_space(string(content))
+    trimmed := strings.trim_space(string(data))
     if trimmed == "" do return
 
     for num in strings.split_lines(trimmed) {
         i_num, ok := strconv.parse_int(num) 
         if !ok do return
 
-        append(&vals, i_num)
+        append(&ids, i_num)
     }
 
-    fmt.printfln("Part One: %v", part_one(vals))
-    fmt.printfln("Part Two: %v", part_two(vals))
+    fmt.printfln("Part One: %v", solve(ids, true))
+    fmt.printfln("Part Two: %v", solve(ids, false))
+
 }
 
-/*
-# Identify the three most common IDs
-# Multiply the three most common IDs together
-
-# Test answer: 186276
-# Puzzle answer: 228101132
-*/
-part_one :: proc(vals: [dynamic]int) -> int {
-    ids: [dynamic]ID 
+// Updated solution with reference to other people's solutions
+solve :: proc(ids: [dynamic]int, most_common: bool) -> int {
+    counts := make(map[int]int) 
+    defer delete(counts)
     product := 1
 
-    for val in vals {
-        found := false
-        for &id in ids {
-            if id.value == val {
-                id.count += 1
-                found = true
-                break
-            }         
-        }
-        if !found {
-            append(&ids, {
-                value = val,
-                count = 1
-            })
-        }
+    for i in ids {
+        counts[i] += 1
     } 
 
-    slice.sort_by(ids[:], proc(a, b: ID) -> bool {
+    entries := make([dynamic]ID, 0, len(counts))
+    defer delete(entries)
+
+    for k, v in counts {
+        append(&entries, ID{value = k, count = v})
+    }
+
+    slice.sort_by(entries[:], proc(a, b: ID) -> bool {
         return a.count > b.count
     })
+    if !most_common do slice.reverse(entries[:])
 
-    most_common := ids[:min(3, len(ids))]
-    for id in most_common {
+    first_three := entries[:min(3, len(entries))]
+    for id in first_three {
         product *= id.value
     }
 
     return product
 }
 
-/*
-# Identify the three least common IDs
-# Multiply the three least common IDs together
-
-# Test answer: 193050
-# Puzzle answer: 82294380
-*/
-part_two :: proc(vals: [dynamic]int) -> int {
-    ids: [dynamic]ID 
+// Original solution updated to handle both part1 and part2
+solve_1 :: proc(ids: [dynamic]int, most_common: bool) -> int {
+    entries: [dynamic]ID 
+    defer delete(entries)
     product := 1
 
-    for val in vals {
+    for id in ids {
         found := false
-        for &id in ids {
-            if id.value == val {
-                id.count += 1
+        for &entry in entries {
+            if entry.value == id {
+                entry.count += 1
                 found = true
                 break
             }         
         }
         if !found {
-            append(&ids, {
-                value = val,
+            append(&entries, ID{
+                value = id,
                 count = 1
             })
         }
     } 
 
-    // Only difference is reversed sort order
-    slice.sort_by(ids[:], proc(a, b: ID) -> bool {
-        return a.count < b.count
+    slice.sort_by(entries[:], proc(a, b: ID) -> bool {
+        return a.count > b.count
     })
+    if !most_common do slice.reverse(entries[:])
 
-    least_common := ids[:min(3, len(ids))]
-    for id in least_common {
-        product *= id.value
+    first_three := entries[:min(3, len(entries))]
+    for entry in first_three {
+        product *= entry.value
     }
 
     return product
