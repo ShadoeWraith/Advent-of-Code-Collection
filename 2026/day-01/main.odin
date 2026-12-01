@@ -62,8 +62,8 @@ solve :: proc(ids: [dynamic]int, most_common: bool) -> int {
     if !most_common do slice.reverse(entries[:])
 
     first_three := entries[:min(3, len(entries))]
-    for id in first_three {
-        product *= id.value
+    for entry in first_three {
+        product *= entry.value
     }
 
     return product
