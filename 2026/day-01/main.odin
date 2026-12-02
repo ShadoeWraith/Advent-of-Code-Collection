@@ -1,10 +1,12 @@
 package main
 
-import "core:slice"
 import "core:strconv"
-import "core:strings"
+import "core:slice"
 import "core:fmt"
-import "core:os"
+import "../common"
+
+// INPUT :: "test_input.txt"  
+INPUT :: "puzzle_input.txt"
 
 ID :: struct {
     value: int, 
@@ -15,24 +17,14 @@ main :: proc() {
     ids: [dynamic]int
     defer delete(ids)
 
-    // input := "test_input.txt"  
-    input := "puzzle_input.txt"
+    data, read_ok := common.read_file_lines(INPUT, #directory)
+    if !read_ok do return
+    defer delete(data)
 
-    data, err := os.read_entire_file(input, context.temp_allocator)
-    if err != nil {
-        fmt.eprintfln("Error: could not read file, %v", err)
-        return
-    }
-    defer free_all(context.temp_allocator)
-
-    trimmed := strings.trim_space(string(data))
-    if trimmed == "" do return
-
-    for num in strings.split_lines(trimmed) {
-        i_num, ok := strconv.parse_int(num) 
+    for item in data {
+        num, ok := strconv.parse_int(item)
         if !ok do return
-
-        append(&ids, i_num)
+        append(&ids, num)
     }
 
     fmt.printfln("Part One: %v", solve(ids, true))
