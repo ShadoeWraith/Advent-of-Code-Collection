@@ -17,13 +17,13 @@ main :: proc() {
     ids: [dynamic]int
     defer delete(ids)
 
-    data, read_ok := common.read_file_lines(INPUT, #directory)
-    if !read_ok do return
+    data, ok := common.read_file_lines(INPUT, #directory)
+    if !ok do return
     defer delete(data)
 
     for item in data {
-        num, ok := strconv.parse_int(item)
-        if !ok do return
+        num, parse_ok := strconv.parse_int(item)
+        if !parse_ok do return
         append(&ids, num)
     }
 
