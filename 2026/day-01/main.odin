@@ -35,7 +35,6 @@ main :: proc() {
 solve :: proc(ids: [dynamic]int, most_common: bool) -> int {
     counts := make(map[int]int) 
     defer delete(counts)
-    product := 1
 
     for i in ids {
         counts[i] += 1
@@ -53,8 +52,8 @@ solve :: proc(ids: [dynamic]int, most_common: bool) -> int {
     })
     if !most_common do slice.reverse(entries[:])
 
-    first_three := entries[:min(3, len(entries))]
-    for entry in first_three {
+    product := 1
+    for entry in entries[:3] {
         product *= entry.value
     }
 
@@ -65,7 +64,6 @@ solve :: proc(ids: [dynamic]int, most_common: bool) -> int {
 solve_1 :: proc(ids: [dynamic]int, most_common: bool) -> int {
     entries: [dynamic]ID 
     defer delete(entries)
-    product := 1
 
     for id in ids {
         found := false
@@ -89,8 +87,8 @@ solve_1 :: proc(ids: [dynamic]int, most_common: bool) -> int {
     })
     if !most_common do slice.reverse(entries[:])
 
-    first_three := entries[:min(3, len(entries))]
-    for entry in first_three {
+    product := 1
+    for entry in entries[:3] {
         product *= entry.value
     }
 
