@@ -8,7 +8,7 @@ Using Odin this year to learn lower level languages after using Odin for some sm
 | Day        | Title                   | Part 1 Status | Part 2 Status | Solution  | 
 | :--------- | :---------------------- | :------------ | :------------ | :-------- |
 | **Day 1**  | **Dusty Shed**          | ✅            | ✅            | [ Solution ](https://github.com/ShadoeWraith/Advent-of-Code-Collection/blob/main/2026/day-01/main.odin) |
-| **Day 2**  | **Puzzle's Name**       | ❌            | ❌            | [ Solution](https://github.com/ShadoeWraith/Advent-of-Code-Collection/blob/main/2026/day-02/main.odin)  |
+| **Day 2**  | **Fulminating Farmland**| ✅            | ✅            | [ Solution](https://github.com/ShadoeWraith/Advent-of-Code-Collection/blob/main/2026/day-02/main.odin)  |
 | **Day 3**  | **Puzzle's Name**       | ❌            | ❌            | [ Solution](https://github.com/ShadoeWraith/Advent-of-Code-Collection/blob/main/2026/day-03/main.odin)  | 
 | **Day 4**  | **Puzzle's Name**       | ❌            | ❌            | [ Solution](https://github.com/ShadoeWraith/Advent-of-Code-Collection/blob/main/2026/day-04/main.odin)  | 
 | **Day 5**  | **Puzzle's Name**       | ❌            | ❌            | [ Solution](https://github.com/ShadoeWraith/Advent-of-Code-Collection/blob/main/2026/day-05/main.odin)  | 
