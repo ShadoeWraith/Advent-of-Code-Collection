@@ -36,8 +36,8 @@ solve :: proc(ids: [dynamic]int, most_common: bool) -> int {
     counts := make(map[int]int) 
     defer delete(counts)
 
-    for i in ids {
-        counts[i] += 1
+    for id in ids {
+        counts[id] += 1
     } 
 
     entries := make([dynamic]ID, 0, len(counts))
