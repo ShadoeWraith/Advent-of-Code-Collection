@@ -6,6 +6,8 @@ import "../common"
 //INPUT :: "test_input.txt"  
 INPUT :: "puzzle_input.txt"
 
+Part :: enum {One, Two}
+
 main :: proc() {
     grid: [dynamic][dynamic]rune
     defer delete(grid)
@@ -22,30 +24,56 @@ main :: proc() {
         append(&grid, row)
     }
 
-    fmt.printfln("Part 1: %d", solve(grid))
+    fmt.printfln("Part 1: %d", solve(grid, .One))
+    fmt.printfln("Part 2: %d", solve(grid, .Two))
 }
 
-solve :: proc(grid: [dynamic][dynamic]rune) -> int {
-    sq_count := 0
+solve :: proc(grid: [dynamic][dynamic]rune, part: Part) -> int {
+    trees: [dynamic][2]int
+    defer delete(trees)
 
-    for line, y in grid {
-        for curr_x in 0..<len(line) { 
-            if line[curr_x] != '#' do continue
-
-            for next_x in curr_x + 1..<len(line) {
-                if line[next_x] != '#' do continue
-
-                dist := next_x - curr_x
-                target_y := y + dist
-
-                if target_y < len(grid) {
-                    if grid[target_y][curr_x] == '#' && grid[target_y][next_x] == '#' {
-                        sq_count += 1 
-                    }
-                }
+    for row, y in grid {
+        for ch, x in row {
+            if ch == '#' {
+                append(&trees, [2]int{x, y})
             }
         }
     }
 
-    return sq_count
+    height := len(grid)
+    count := 0
+
+    tree_count := len(trees)
+    for i in 0..<tree_count {
+        tree_a := trees[i]
+
+        for j in 0..<tree_count {
+            if i == j do continue 
+
+            tree_b := trees[j]
+            edge := tree_b - tree_a
+
+            if part == .One {
+                if edge.y != 0 || edge.x <= 0 do continue
+            } else {
+                if !(edge.x > 0 && edge.y >= 0) do continue
+            }
+
+            perp := [2]int{-edge.y, edge.x}
+            corner_c := tree_a + perp
+            corner_d := tree_b + perp
+
+            if has_tree(grid, height, corner_c) && has_tree(grid, height, corner_d) {
+                count += 1
+            }
+        }
+    }
+
+    return count
+}
+
+has_tree :: proc(g: [dynamic][dynamic]rune, h: int, pos: [2]int) -> bool {
+    if pos.y < 0 || pos.y >= h do return false
+    if pos.x < 0 || pos.x >= len(g[pos.y]) do return false
+    return g[pos.y][pos.x] == '#'
 }
