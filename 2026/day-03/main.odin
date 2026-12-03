@@ -56,7 +56,7 @@ solve :: proc(grid: [dynamic][dynamic]rune, part: Part) -> int {
             if part == .One {
                 if edge.y != 0 || edge.x <= 0 do continue
             } else {
-                if !(edge.x > 0 && edge.y >= 0) do continue
+                if edge.x <= 0 || edge.y < 0 do continue
             }
 
             perp := [2]int{-edge.y, edge.x}
