@@ -35,27 +35,16 @@ main :: proc() {
 solve :: proc(cmds: [dynamic]rune) -> int {
     accumulator := 0
     last_idx := 0
-    curr_idx := 0
 
     for cmd in cmds {
-        if last_idx >= len(waypoints) do last_idx = 0
+        curr_idx, found := slice.linear_search(waypoints[:], cmd)
+        if !found do continue
 
-        for point, i in waypoints {
-            if cmd == point {
-                curr_idx = i 
-                break
-            }
-        }
-
-        if curr_idx == last_idx {
-            accumulator += len(waypoints)
-        } else if curr_idx < last_idx {
-            accumulator += len(waypoints[last_idx:]) + curr_idx 
-            last_idx = curr_idx
-        } else {
-            accumulator += curr_idx - last_idx
-            last_idx = curr_idx
-        } 
+        diff := curr_idx - last_idx
+        if diff <= 0 do diff += len(waypoints)
+        
+        accumulator += diff
+        last_idx = curr_idx
     } 
 
     return accumulator 
